@@ -1,13 +1,8 @@
-## Commands for installing mptp
+# Basic Linux Intro
 
-```$ git clone https://github.com/Pas-Kapli/mptp.git```
+# Distance Based Delimitation Methods
 
-```$ cd mptp```
+# Generalized Mixed Yule Coalescent model
 
-```$ ./autogen.sh```
-
-```$ ./configure```
-
-```$ make```
-
-```$ sudo make install```
+# (multi-rate) Poisson Tree Processes
+* [Installation](https://github.com/Pas-Kapli/tutorials/wiki/_new#installation)
