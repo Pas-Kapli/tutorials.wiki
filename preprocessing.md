@@ -1,4 +1,4 @@
-### 1.1. Estimate alignment:
+### 1.1. Infer alignment:
 ```$ mafft Anolis.fas > Anolis_mafft.fas ```
 
 _Need to be much more careful with the alignment when using datasets with many indels (e.g. 16S rRNA)_
