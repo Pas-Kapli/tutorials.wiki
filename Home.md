@@ -2,7 +2,6 @@
 
 ## Distance Based Delimitation Methods
 * [ABGD](https://github.com/Pas-Kapli/tutorials/wiki/ABGD)
-* [Crop](https://github.com/Pas-Kapli/tutorials/wiki/Crop)
 * [Vsearch](https://github.com/Pas-Kapli/tutorials/wiki/vsearch)
 
 ## Generalized Mixed Yule Coalescent model
