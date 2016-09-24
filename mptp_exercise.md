@@ -12,7 +12,6 @@
 
 ```$ sudo make install```
 
-
 ## Data pre-processing
 
 ### 1.1. Infer alignment:
