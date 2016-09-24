@@ -12,6 +12,7 @@
 
 ```$ sudo make install```
 
+
 ## Data pre-processing
 
 ### 1.1. Infer alignment:
@@ -52,13 +53,15 @@ The output file will be named Anolis_mafft.fas.reduced.fasta
 
 _Using the -o argument we retrieve a rooted phylogeny, if not then we can root it with mptp later_
 
-## ``Species'' delimitation with mptp:
+
+
+### _"Species"_ delimitation with mptp:
 
 Check the mptp options:
 
 ```$ mptp --help```
 
-Run delimitation with the multi-rate algorithm
+Delimitation with the multi-rate algorithm
 
 _If the phylogeny is unrooted use the ``--outgroup taxon_name1,taxon_name2'' for rooting the phylogeny prior to the delimitation_
 
@@ -79,7 +82,6 @@ Detect minimum branch length:
 Re-run delimitation taking the minimum branch length into account:
 
 ``` $ mptp --ml --multi --tree_file RAxML_bestTree.Anolis --output_file Anolis_multi_delimitation --minbr 0.0014695325 ```
-
 
 Re-run but crop the outgroup taxa:
 
