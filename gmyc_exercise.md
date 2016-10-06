@@ -69,7 +69,7 @@ $ grep ">"
 ```
 
 ```bash
-grep ">" Cyanea.muscle.fasta | wc -l
+$ grep ">" Cyanea.muscle.fasta | wc -l
 ```
 
 _**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
