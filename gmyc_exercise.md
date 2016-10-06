@@ -13,21 +13,29 @@ install "splits" :
 
 launch R
 
-``` $ R ```
+```bash
+$ R 
+```
 
 install dependencies:
 
-``` >install.packages("ape", dependencies=T) ``` 
-``` >install.packages("MASS", dependencies=T) ``` 
-``` >install.packages("paran", dependencies=T) ``` 
+```R
+>install.packages("ape", dependencies=T)
+>install.packages("MASS", dependencies=T) 
+>install.packages("paran", dependencies=T)
+``` 
 
 or 
 
-``` > install.packages(c("ape", "paran", "rncl"))``` 
+```R
+> install.packages(c("ape", "paran", "rncl"))
+``` 
 
 install splits:
 
-``` > install.packages("splits", repos="http://R-Forge.R-project.org")``` 
+```R
+> install.packages("splits", repos="http://R-Forge.R-project.org")
+``` 
 
 We will also need:
 
@@ -39,26 +47,38 @@ We will also need:
 
 ## 1.1. Estimate phylogenetic tree 
 
+```bash
 $ muscle Cyanea.phy > Cyanea.muscle.fasta
+```
 
 ## 1.2. Remove identical sequences:
-```$ raxmlHPC-PTHREADS-SSE3 -f c -s Cyanea.muscle.fasta -m GTRGAMMA -n read_alignment ```
+```bash
+$ raxmlHPC-PTHREADS-SSE3 -f c -s Cyanea.muscle.fasta -m GTRGAMMA -n read_alignment
+```
 
 A reduced file is automatically created: Cyanea.muscle.fasta.reduced in phylip format 
 
 Check the difference: 
 
-```$ head -n 1 Cyanea.muscle.fasta.reduced```
+```bash
+$ head -n 1 Cyanea.muscle.fasta.reduced
+```
 
-```$ grep ">"```
+```bash
+$ grep ">"
+```
 
-```grep ">" Cyanea.muscle.fasta | wc -l ```
+```bash
+grep ">" Cyanea.muscle.fasta | wc -l
+```
 
 _**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
 
 Convert phylip to fasta:
 
-``` $ phylip_to_fasta.py Cyanea.muscle.fasta.reduced ```
+```bash
+$ phylip_to_fasta.py Cyanea.muscle.fasta.reduced
+```
 
 The output file will be named Cyanea.muscle.fasta.reduced.fasta
 
@@ -72,7 +92,9 @@ that GMYC provides the best results when combined with Beast ultrametric trees (
 ### 1.4.1 Prepare Beast file with Beauti:
 
 Start Beauti 
-```$ path_to_beast_folder/BEASTv1.8.2/bin/beauti```
+```bash
+$ path_to_beast_folder/BEASTv1.8.2/bin/beauti
+```
 File -> Import Data and select the fasta file Cyanea.muscle.fasta.reduced.fasta
 
 *Tab _"Sites"_*: Set the substitution model to HKY + Gamma (Site Heterogeneity Model)
@@ -103,7 +125,9 @@ Once everything is ready click the button on the down right corner *"Generate Be
 and save the "Cyanea.yule_LN.xml" file to a new folder named yule_LN   
 
 ### 1.4.2 Run Beast
-```$ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off Cyanea.yule_LN.xml ```
+```bash
+$ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off Cyanea.yule_LN.xml
+```
 
 omit the -beagle_off option if the beagle library is available
 
@@ -111,51 +135,73 @@ If the analysis is running for too long, you can download the output files for a
 
 ### 1.4.3 Check the performance of each run with Tracer:
 
-```$ path_to_tracer/Tracer_v1.6/bin/tracer Cyanea.yule_LN.log```
+```bash
+$ path_to_tracer/Tracer_v1.6/bin/tracer Cyanea.yule_LN.log
+```
 
 in a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached:
 
 EXAMPLE PICTURE
 
 ### 1.4.4 Calculate the Maximum Clade Credibility Tree with Treeannotator 	
-```$ ~/phylogeny/BEASTv1.8.2/bin/treeannotator -heights median -burnin 2500000 Cyanea.yule_LN.trees Cyanea.yule_LN_annot_tree```
+```bash
+$ ~/phylogeny/BEASTv1.8.2/bin/treeannotator -heights median -burnin 2500000 Cyanea.yule_LN.trees Cyanea.yule_LN_annot_tree
+```
  
 Check the output tree with figtree:
-```$ figtree Cyanea.yule_LN_annot_tree```
+```bash
+$ figtree Cyanea.yule_LN_annot_tree
+```
 
 ## 1.5. Estimate the number of species with the GMYC method:
  
-```$ R ``` 
+```bash
+$ R
+``` 
  
-``` > library(splits) ```
+```R
+> library(splits)
+```
 
 load tree
 
-``` > yule_ln <- read.nexus("Cyanea.yule_LN_annot_tree") ```
+```R
+> yule_ln <- read.nexus("Cyanea.yule_LN_annot_tree")
+```
 
 plot tree 
 
-``` > plot(yule_ln) ```
+```R
+> plot(yule_ln)
+```
 
 estimate the number of species:
 
-``` > res_yule <- gmyc(yule_ln) ```
+```R
+> res_yule <- gmyc(yule_ln)
+```
 
 check the results with:
 
-``` > summary(res_yule) ```
+```R
+> summary(res_yule)
+```
 
 SHOW EXAMPLE
 
 Check the species assingment:
 
-``` > summary(res_yule) ```
+```R
+> summary(res_yule)
+```
 
 SHOW EXAMPLE
 
 visualize the results with figures:
 
-``` > plot(res_yule) ```
+```R
+> plot(res_yule)
+```
 
 SHOW EXAMPLE FIGURES
 
