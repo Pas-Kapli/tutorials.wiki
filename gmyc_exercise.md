@@ -48,7 +48,7 @@ We will also need:
 ## 1.1. Estimate phylogenetic tree 
 
 ```bash
-$ muscle Cyanea.phy > Cyanea.muscle.fasta
+$ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta
 ```
 
 ## 1.2. Remove identical sequences:
@@ -61,15 +61,9 @@ A reduced file is automatically created: Cyanea.muscle.fasta.reduced in phylip f
 Check the difference: 
 
 ```bash
-$ head -n 1 Cyanea.muscle.fasta.reduced
-```
+$ head -n 1 BR_cob_57ind_mafft.fasta.reduced
 
-```bash
-$ grep ">"
-```
-
-```bash
-$ grep ">" Cyanea.muscle.fasta | wc -l
+$ grep ">" BR_cob_57ind.reduced.fasta | wc -l
 ```
 
 _**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
@@ -77,15 +71,15 @@ _**Q: How many sequences were in the fasta file and how many are there in the re
 Convert phylip to fasta:
 
 ```bash
-$ phylip_to_fasta.py Cyanea.muscle.fasta.reduced
+$ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced
 ```
 
-The output file will be named Cyanea.muscle.fasta.reduced.fasta
+The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta
 
 ## 1.4. Infer ultrametric tree using Beast v.1.8.2:
 
 There are many methods to convert a phylogenetic tree (i.e., branch lengths represent *expected number of substitutions per site*) to ultrametric (i.e., branch lengths represent *time*) 
-such as PATHd8 (Britton et al. 2007), r8s (Sanderson 2003) and methods that estimate the ultrametric tree from the alignment such as Beast (Drummond & Rambaut 2007). Empirical data suggest 
+such as PATHd8 (Britton et al., 2007), r8s (Sanderson, 2003) and methods that estimate the ultrametric tree from the alignment such as Beast (Drummond & Rambaut, 2007). Empirical data suggest 
 that GMYC provides the best results when combined with Beast ultrametric trees (Tang et al., 2014).
 
 
@@ -95,40 +89,38 @@ Start Beauti
 ```bash
 $ path_to_beast_folder/BEASTv1.8.2/bin/beauti
 ```
-File -> Import Data and select the fasta file Cyanea.muscle.fasta.reduced.fasta
+File -> Import Data and select the fasta file BR_cob_57ind_mafft.fasta.reduced.fasta
 
-*Tab _"Sites"_*: Set the substitution model to HKY + Gamma (Site Heterogeneity Model)
+***Tab _"Sites"_***: Set the substitution model to HKY + Gamma (Site Heterogeneity Model)
 in the ideal case you should run a model selection (e.g. with [jModelTest](https://github.com/ddarriba/jmodeltest2)) analysis to decide which of the available models is the most fitting for your dataset
 
-*Tab _"Clocks"_*: For the exercise we will use the *"Lognormal relaxed clock"*
+***Tab _"Clocks"_***: For the exercise we will first use the *"Clock model: Strict"*
 
-The "Lognormal relaxed clock" assumes that the evolutionary rate may vary across the tree accordign to a lognormal distribution. 
-This option is suitable when we expect that many species are involved in the phylogeny that may evolve at different rates. However, 
-if the dataset includes only few and closely related species the strict clock might be a good option too. This model is simpler and assumes
-that the substitution rate is constant across the entire tree.
+The "Lognormal relaxed clock" assumes that the evolutionary rate may vary across the tree according to a log-normal distribution. This option is suitable when we expect that many species are involved in the phylogeny that may evolve at different rates. However, if the dataset includes only few and closely related species the strict clock might be a good option too. This model is simpler and assumes that the substitution rate is constant across the entire tree.
 
-*Tab _"Trees"_*: For the exercise we will use the *"Speciation: Yule process"*
 
-The tree prior expresses our assumption on the branching process through time for a group of organisms. The two main options is whether to use
-a speciation or a coalescent model. The speciation models (pure birth and birth-death models) are more approapriate for datasets involving many 
-species while the coalescent model are intended for datasets involving one or perhaps few very closely related species.  
+***Tab _"Trees"_***: For the exercise we will use the *"Speciation: Yule process"*
 
-The GMYC method uses the branching times in a try to identify the speciation and the coalescent processes. Therefore, the clock and the tree prior are both very important parameters in 
-getting accurate delimitation results. 
+The tree prior expresses our assumption on the branching process through time for a group of organisms. The two main options is whether to use a speciation or a coalescent model. The speciation models (pure birth and birth-death models) are more approapriate for datasets involving many species while the coalescent model are intended for datasets involving one or perhaps few very closely related species.  
 
-**Check the effect of these priors by performing two more runs one under the Yule model and strict clock and one with the Coalescent: Constant size and the 
-relaxed lognormal clock ** 
+The GMYC method uses the branching times to identify the speciation and the coalescent processes. Therefore, the clock and the tree prior are both very important parameters in getting accurate delimitation results. 
 
-*Tab _"MCMC"_*: Set the chain length to 10000000, and change the file name to "Cyanea.yule_LN"
+***Tab _"MCMC"_***: Set the chain length to 10000000, and change the file name to "BR_cob_57ind.reduced_Strict"
 
 Once everything is ready click the button on the down right corner *"Generate Beast File"*. The pop-up window notifies us which priors are set to their default values, click "Continue" 
-and save the "Cyanea.yule_LN.xml" file to a new folder named yule_LN   
+and save the "BR_cob_57ind.reduced_Strict.xml" file to a new folder named Strict   
+
+*** Check the effect of the clock prior by performing one more run under the relaxed log-normal clock prior. Save the xml in a new folder called LN with the name BR_cob_57ind.reduced_LN.xml*** 
+
+
+If you have problems creating the Beauti files you can download them from here: BR_cob_57ind.reduced_Strict.xml, BR_cob_57ind.reduced_LN.xml
+
 
 ### 1.4.2 Run Beast
-```bash
-$ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off Cyanea.yule_LN.xml
-```
 
+```bash
+$ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off BR_cob_57ind.reduced_Strict.xml
+```
 omit the -beagle_off option if the beagle library is available
 
 If the analysis is running for too long, you can download the output files for all the tree and clock prior combinations **here**
@@ -136,21 +128,20 @@ If the analysis is running for too long, you can download the output files for a
 ### 1.4.3 Check the performance of each run with Tracer:
 
 ```bash
-$ path_to_tracer/Tracer_v1.6/bin/tracer Cyanea.yule_LN.log
+$ path_to_tracer/Tracer_v1.6/bin/tracer BR_cob_57ind.reduced_Strict.log
 ```
 
-in a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached:
-
-EXAMPLE PICTURE
+In a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached
 
 ### 1.4.4 Calculate the Maximum Clade Credibility Tree with Treeannotator 	
 ```bash
-$ ~/phylogeny/BEASTv1.8.2/bin/treeannotator -heights median -burnin 2500000 Cyanea.yule_LN.trees Cyanea.yule_LN_annot_tree
+$ ~/SOFTWARE/BEASTv1.8.2/bin/treeannotator -heights median -burninTrees 1000 BR_cob_57ind.reduced_Strict.trees BR_cob_57ind.reduced_Strict.tre
 ```
- 
+!!!!!!!!!!!!!link to BR_cob_57ind.reduced_Strict.tre BR_cob_57ind.reduced_LN.tre!!!!!!!!!!!
+
 Check the output tree with figtree:
 ```bash
-$ figtree Cyanea.yule_LN_annot_tree
+$ figtree BR_cob_57ind.reduced_Strict.tre
 ```
 
 ## 1.5. Estimate the number of species with the GMYC method:
@@ -166,43 +157,58 @@ $ R
 load tree
 
 ```R
-> yule_ln <- read.nexus("Cyanea.yule_LN_annot_tree")
+> tr_strict <- read.nexus("BR_cob_57ind.reduced_Strict.tre")
 ```
 
 plot tree 
 
 ```R
-> plot(yule_ln)
+> plot(tr_strict)
 ```
 
 estimate the number of species:
 
 ```R
-> res_yule <- gmyc(yule_ln)
+> res_strict <- gmyc(tr_strict)
 ```
 
 check the results with:
 
 ```R
-> summary(res_yule)
+> summary(res_strict)
+
+Result of GMYC species delimitation
+
+	method:	single
+	likelihood of null model:	185.4816
+	maximum likelihood of GMYC model:	202.3221
+	likelihood ratio:	33.68108
+	result of LR test:	4.855644e-08***
+
+	number of ML clusters:	9
+	confidence interval:	7-9
+
+	number of ML entities:	15
+	confidence interval:	12-16
+
+	threshold time:	-0.01305178
 ```
 
-SHOW EXAMPLE
-
-Check the species assingment:
+Check the species assignment:
 
 ```R
-> summary(res_yule)
+> spec.list(res_strict)
 ```
 
-SHOW EXAMPLE
-
-visualize the results with figures:
+Visualize the results with plots:
 
 ```R
-> plot(res_yule)
+> plot(res_strict)
 ```
 
 SHOW EXAMPLE FIGURES
 
-**Perform the GMYC species delimiation with the other three trees we produced with Beast**
+***Repeat the delimitation with the Perform the GMYC species delimiation with the BR_cob_57ind.reduced_LN.tre***
+
+_***Q: Does the delimitation change? Why?***_
+
