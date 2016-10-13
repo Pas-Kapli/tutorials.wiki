@@ -32,31 +32,31 @@ $ make
 
 ### 1.1. Infer alignment:
 ```bash
-$ mafft Anolis.fas > Anolis_mafft.fas
+$ mafft BR_cob_57ind_no_out.fasta > BR_cob_57ind_no_out_mafft.fasta
 ```
 
 ### 1.2. ABGD delimitation with some known distance threshold
 ```bash
-$ ../abgd -p 0.03 -P 0.03 -n 1 Anolis_mafft.fas
+$ abgd -p 0.03 -P 0.03 -n 1 BR_cob_57ind_no_out_mafft.fasta
 ```
 GIVE GRAPHS and some explanations!!!!!!!!!!!!!
 
-
 ### 1.2. ABGD delimitation with a range of some known distance thresholds
+
 ```bash
-$ ../abgd -p 0.001 -P 0.1 Anolis_mafft.fas
+$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta
 ```
 
 _**Q: How does the delimitation change with the different threshold values?**_
 
-
 ### 1.3. ABGD delimitation with a range of some known distance thresholds and different proxies for the gap width
+
 ```bash
-$ ../abgd -p 0.001 -P 0.1 Anolis_mafft.fas -X 1
+$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 1
 
-$ ../abgd -p 0.001 -P 0.1 Anolis_mafft.fas -X 2
+$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 2
 
-$ ../abgd -p 0.001 -P 0.1 Anolis_mafft.fas -X 3
+$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 3
 ```
 
 _**Q: How does the delimitation change with the different values on the proxy of the gap width?**_
