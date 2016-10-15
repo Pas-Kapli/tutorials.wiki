@@ -1,16 +1,13 @@
 ## Commands for installing mptp
 
-```$ git clone https://github.com/Pas-Kapli/mptp.git```
-
-```$ cd mptp```
-
-```$ ./autogen.sh```
-
-```$ ./configure```
-
-```$ make```
-
-```$ sudo make install```
+```bash
+$ git clone https://github.com/Pas-Kapli/mptp.git
+$ cd mptp
+$ ./autogen.sh
+$ ./configure
+$ make
+$ sudo make install
+```
 
 ## Data pre-processing
 
@@ -32,11 +29,11 @@ A reduced file is automatically created: BR_cob_57ind_mafft.fasta.reduced in phy
 
 Check the difference: 
 
-```$ head -n 1 BR_cob_57ind_mafft.fasta.reduced```
-
-```$ grep ">"```
-
-```grep ">" BR_cob_57ind_mafft.fasta | wc -l ```
+```bash
+$ head -n 1 BR_cob_57ind_mafft.fasta.reduced
+$ grep ">"
+$ grep ">" BR_cob_57ind_mafft.fasta | wc -l 
+```
 
 _**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
 
@@ -44,7 +41,7 @@ _**Q: How many sequences were in the fasta file and how many are there in the re
 
 ``` $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced ```
 
-The output file will be named Anolis_mafft.fas.reduced.fasta
+The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta
 
 ### 1.3. Infer phylogenetic tree with RAxML:
 
@@ -68,7 +65,7 @@ $ cd multi
 $ mptp --help
 ```
 
-Delimitation with the multi-rate algorithm
+#### Delimitation with the multi-rate algorithm
 
 _If the phylogeny is unrooted use the ``--outgroup taxon_name1,taxon_name2'' for rooting the phylogeny prior to the delimitation_
 
@@ -84,7 +81,7 @@ Check the output files:
 
 _**Q: How many putative species are delimited?**_
 
-Detect minimum branch length:
+#### Detect minimum branch length:
 
 ```bash
  $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr_auto ../../BR_cob_57ind.reduced.fasta -output_file minbr 
@@ -92,7 +89,9 @@ Detect minimum branch length:
 
 Re-run delimitation taking the minimum branch length into account:
 
-``` $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 ```
+```bash
+ $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 
+```
 
 _**Q: Does the delimitation change when using the minimum branch length or the crop-outgroup command? Why? When would these options matter?**_
 
@@ -100,12 +99,14 @@ _**Q: Does the delimitation change when using the minimum branch length or the c
 
 _**Q: How do the results differ from the multi-rate PTP?**_ 
 
-1.5. Support values:
+#### Support values:
 
 Perform MCMC sampling (proportional to the likelihood) for the multi and the single rate PTP:
-``` $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mcmc 10000000 --mcmc_log 1000000 --multi --mcmc_runs 2 --output_file mcmc_multi ```
 
-``` $ firefox mcmc_multi.SOME_NUMBER.combined.svg ```
+```bash
+$ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mcmc 10000000 --mcmc_log 1000000 --multi --mcmc_runs 2 --output_file mcmc_multi 
+$ firefox mcmc_multi.SOME_NUMBER.combined.svg
+```
 
 _**Q: Did the two runs converge?**_
 _**Q: Did the runs converge to the Maximum Likelihood solution?**_
