@@ -53,17 +53,17 @@ $ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta
 
 ## 1.2. Remove identical sequences:
 ```bash
-$ raxmlHPC-PTHREADS-SSE3 -f c -s Cyanea.muscle.fasta -m GTRGAMMA -n read_alignment
+$ raxmlHPC-PTHREADS-SSE3 -f c -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n read_alignment
 ```
 
-A reduced file is automatically created: Cyanea.muscle.fasta.reduced in phylip format 
+A reduced file is automatically created: BR_cob_57ind_mafft.fasta.reduced in phylip format 
 
 Check the difference: 
 
 ```bash
 $ head -n 1 BR_cob_57ind_mafft.fasta.reduced
 
-$ grep ">" BR_cob_57ind.reduced.fasta | wc -l
+$ grep ">" BR_cob_57ind_mafft.fasta | wc -l
 ```
 
 _**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
@@ -74,7 +74,11 @@ Convert phylip to fasta:
 $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced
 ```
 
-The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta
+The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta, rename it into BR_cob_57ind.reduced.fasta:
+
+```bash 
+$ mv BR_cob_57ind_mafft.fasta.reduced.fasta BR_cob_57ind.reduced.fasta
+```
 
 ## 1.4. Infer ultrametric tree using Beast v.1.8.2:
 
@@ -89,7 +93,7 @@ Start Beauti
 ```bash
 $ path_to_beast_folder/BEASTv1.8.2/bin/beauti
 ```
-File -> Import Data and select the fasta file BR_cob_57ind_mafft.fasta.reduced.fasta
+File -> Import Data and select the fasta file BR_cob_57ind.reduced.fasta
 
 ***Tab _"Sites"_***: Set the substitution model to HKY + Gamma (Site Heterogeneity Model)
 in the ideal case you should run a model selection (e.g. with [jModelTest](https://github.com/ddarriba/jmodeltest2)) analysis to decide which of the available models is the most fitting for your dataset
