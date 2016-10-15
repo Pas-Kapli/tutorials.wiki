@@ -45,7 +45,7 @@ We will also need:
 
 [Tracer](http://tree.bio.ed.ac.uk/software/tracer/)
 
-## 1.1. Estimate phylogenetic tree 
+## 1.1. Estimate alignment 
 
 ```bash
 $ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta
