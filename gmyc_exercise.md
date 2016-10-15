@@ -50,13 +50,18 @@ We will also need:
 ```bash
 $ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta
 ```
+[BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.fasta)
+
+[BR_cob_57ind_mafft.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind_mafft.fasta)
+
 
 ## 1.2. Remove identical sequences:
+
 ```bash
 $ raxmlHPC-PTHREADS-SSE3 -f c -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n read_alignment
 ```
 
-A reduced file is automatically created: BR_cob_57ind_mafft.fasta.reduced in phylip format 
+A reduced file is automatically created: [BR_cob_57ind_mafft.fasta.reduced](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind_mafft.fasta.reduced) in phylip format 
 
 Check the difference: 
 
@@ -74,7 +79,7 @@ Convert phylip to fasta:
 $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced
 ```
 
-The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta, rename it into BR_cob_57ind.reduced.fasta:
+The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta, rename it into [BR_cob_57ind.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.reduced.fasta):
 
 ```bash 
 $ mv BR_cob_57ind_mafft.fasta.reduced.fasta BR_cob_57ind.reduced.fasta
@@ -112,12 +117,9 @@ The GMYC method uses the branching times to identify the speciation and the coal
 ***Tab _"MCMC"_***: Set the chain length to 10000000, and change the file name to "BR_cob_57ind.reduced_Strict"
 
 Once everything is ready click the button on the down right corner *"Generate Beast File"*. The pop-up window notifies us which priors are set to their default values, click "Continue" 
-and save the "BR_cob_57ind.reduced_Strict.xml" file to a new folder named Strict   
+and save the [BR_cob_57ind.reduced_Strict.xml](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.xml) file to a new folder named Strict   
 
-*** Check the effect of the clock prior by performing one more run under the relaxed log-normal clock prior. Save the xml in a new folder called LN with the name BR_cob_57ind.reduced_LN.xml*** 
-
-
-If you have problems creating the Beauti files you can download them from here: BR_cob_57ind.reduced_Strict.xml, BR_cob_57ind.reduced_LN.xml
+***Check the effect of the clock prior by performing one more run under the relaxed log-normal clock prior. Save the xml in a new folder called LN with the name [BR_cob_57ind.reduced_LN.xml](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.xml)*** 
 
 
 ### 1.4.2 Run Beast
@@ -127,26 +129,32 @@ $ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off BR_cob_57ind.reduced_St
 ```
 omit the -beagle_off option if the beagle library is available
 
-If the analysis is running for too long, you can download the output files for all the tree and clock prior combinations **here**
 
 ### 1.4.3 Check the performance of each run with Tracer:
 
 ```bash
 $ path_to_tracer/Tracer_v1.6/bin/tracer BR_cob_57ind.reduced_Strict.log
 ```
+[BR_cob_57ind.reduced_Strict.log](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.log)
+
+[BR_cob_57ind.reduced_LN.log](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.log)
+
 
 In a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached
 
 ### 1.4.4 Calculate the Maximum Clade Credibility Tree with Treeannotator 	
+
 ```bash
 $ ~/SOFTWARE/BEASTv1.8.2/bin/treeannotator -heights median -burninTrees 1000 BR_cob_57ind.reduced_Strict.trees BR_cob_57ind.reduced_Strict.tre
 ```
-!!!!!!!!!!!!!link to BR_cob_57ind.reduced_Strict.tre BR_cob_57ind.reduced_LN.tre!!!!!!!!!!!
+Posterior trees under the strict clock: [BR_cob_57ind.reduced_Strict.trees](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.trees.gz?raw=true) and under the relaxed log-normal: [BR_cob_57ind.reduced_LN.trees.gz](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.trees.gz?raw=true)
 
 Check the output tree with figtree:
 ```bash
 $ figtree BR_cob_57ind.reduced_Strict.tre
 ```
+
+Annotated trees: [BR_cob_57ind.reduced_Strict.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.tre) and [BR_cob_57ind.reduced_LN.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.tre)
 
 ## 1.5. Estimate the number of species with the GMYC method:
  
@@ -176,7 +184,7 @@ estimate the number of species:
 > res_strict <- gmyc(tr_strict)
 ```
 
-check the results with:
+check the results:
 
 ```R
 > summary(res_strict)
@@ -202,6 +210,25 @@ Check the species assignment:
 
 ```R
 > spec.list(res_strict)
+   GMYC_spec sample_name
+1          1      BR_057
+2          1      BR_055
+3          2      BR_107
+4          2      BR_006
+5          2      BR_016
+6          2      BR_088
+7          2      BR_108
+8          3      BR_054
+9          3      BR_065
+10         3      BR_059
+11         4      BR_075
+12         4      BR_074
+13         5      BR_080
+14         5      BR_062
+...      ...      ...
+39        14      BR_048
+40        15      BR_076
+
 ```
 
 Visualize the results with plots:
@@ -210,9 +237,18 @@ Visualize the results with plots:
 > plot(res_strict)
 ```
 
-SHOW EXAMPLE FIGURES
+Save the plots a [pdf file](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/gmyc_LN.pdf):
 
-***Repeat the delimitation with the Perform the GMYC species delimiation with the BR_cob_57ind.reduced_LN.tre***
+```R
+> pdf("gmyc_strict.pdf")
+> plot(res_strict)
+Hit <Return> to see next plot: 
+Hit <Return> to see next plot: 
+Hit <Return> to see next plot: 
+> dev.off()
+```
 
-_***Q: Does the delimitation change? Why?***_
+***Perform the GMYC species delimiation with the BR_cob_57ind.reduced_LN.tre***
+
+_***Q: Is the species delimitation the same for the two input trees? Why?***_
 
