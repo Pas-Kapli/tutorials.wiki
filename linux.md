@@ -8,93 +8,209 @@ Many of the species delimitation tools and auxiliary tools (alignment, phylogene
 
 ## Tutorial
 
-Open a UNIX terminal window, click on the "Terminal" icon
+This tutorial covers basic unix commands that cover the needs for running species delimitation methods 
+from the command line.
 
-A terminal window will then appear with a $ prompt, waiting for you to start entering commands:
+Open a UNIX terminal window, click on the "Terminal" icon. A terminal window will appear with a $ prompt, waiting for you to start entering commands:
 
 ```bash
 lkaplipa:~$
 ```
-To find out where you are execute the `pwd` command (stands for "print working directory"):
+### `pwd` `ls` `cd`
+
+To find out where you are, execute the `pwd` command (stands for "print working directory"):
 
 ```bash
 lkaplipa:~$ pwd
 /home/lkaplipa
 ```
 
-To find out what files and folders are in your directory execute the `ls` command (stands for "list" from "list directory contents"):
+To find out what files and folders are in your working directory execute the `ls` command (stands for "list" from "list directory contents"):
 
 ```bash
 lkaplipa:~$ ls
 Documents/ Music/ Analyses/ list.txt 
 ```
-
 To create a new directory execute the `mkdir` command (stands for make directory):
 
 ```bash
 lkaplipa:~$ mkdir linux_tutorial
 lkaplipa:~$ ls 
 Analyses/ Documents/ linux_tutorial/ Music/ list.txt 
+```
 
+To change a directory, execute the `cd` command (stands for "change directory"):
+
+```bash
+lkaplipa:~$ pwd
+/home/lkaplipa
+lkaplipa:~/linux_tutorial$ cd linux_tutorial 
+/home/lkaplipa/linux_tutorial/
+lkaplipa:~/linux_tutorial$ ls
+lkaplipa:~/linux_tutorial$
+lkaplipa:~$ cd ..                            [`cd ..` gets you to the parent directory (i.e. one directory back)]
+lkaplipa:~$ pwd 
+/home/lkaplipa/
+lkaplipa:~$ cd linux_tutorial/
+lkaplipa:~/linux_tutorial$ cd                [`cd` alone takes you to the home directory]
+lkaplipa:~$ pwd 
+/home/lkaplipa/
+```
+
+The `~` sign stands for your home directory so "~/linux_tutorial" == "/home/lkaplipa/linux_tutorial/"
+
+### `cp` `mv` `rm` `rmdir`
+
+Download the file [BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/BR_cob_57ind.fasta) in your home directory, and then copy it with `cp` to your linux_tutorial directory
+
+```bash
+lkaplipa:~/linux_tutorial$ cp ~/BR_cob_57ind.fasta ~/linux_tutorial
+```
+or 
+```bash
+lkaplipa:~/linux_tutorial$ cp ../BR_cob_57ind.fasta .
+lkaplipa:~/linux_tutorial$ ls
+BR_cob_57ind.fasta
+```
+Rename the file to "Branchiomma.fasta"
+
+```bash
+lkaplipa:~/linux_tutorial$ mv BR_cob_57ind.fasta Branchiomma.fasta
+lkaplipa:~/linux_tutorial$ ls
+Branchiomma.fasta
+```
+Create a copy of the "Branchiomma.fasta" file called "Branchiomma2.fasta"
+```bash
+lkaplipa:~/linux_tutorial$ cp Branchiomma.fasta Branchiomma2.fasta
+lkaplipa:~/linux_tutorial$ ls
+Branchiomma.fasta Branchiomma2.fasta
+```
+Delete one of the files with `rm` (stands for remove)
+```bash
+lkaplipa:~/linux_tutorial$ rm Branchiomma.fasta
+lkaplipa:~/linux_tutorial$ ls
+Branchiomma2.fasta
+```
+**Task**: Create a new directory called "test", enter the "test" directory, copy the "Branchiomma2.fasta" file in "test", return to the directory "linux_tutorial". Try to delete the directory with `rm` or `rmdir`. 
+
+What is the problem? Try the following command to find the solution:
+
+```bash
+lkaplipa:~/linux_tutorial$ man rm 
+```
+
+### `cat` `less` `head` `tail` `sed` `grep`
+
+Display a text file in the terminal with `cat`:
+
+```bash
+lkaplipa:~/linux_tutorial$ cat Branchiomma.fasta
+>BR_001
+-------------CTTGGGGTCAAATAAGATTTTGGGGTGCCACAGTAATTACTAACCTACTATCAGCTATTCCTTATATTGGCAATTCAATTGTAGCCTGACTATGAGGCGGTTTCGCAGTAGATAACGCCACTCTTAATCGATTTTTCGTGTTCCACTTTATTTTACCATTTATTATTCTTCTCTTTACCCTAATTCACCTAATATTTTTACATAAAACAGGATCAAGAAACCCCCTTGGCCTCTCCTCTTATAATGCAACTATCCCCTTCCATCCTTATTACACTATAAAAGATCTTACAGGTGCTCTCATTAGTATCACCTTACTCTTAGTTCTAACACTAAATATCCCTAATATATTCCTAGAGCCTGACAATTTCATTCAAGCTAACCCACTAAGAACTCCCGCCCACATCAAACCA------------
+>BR_002
+-------------CTTGGGGTCAAATAAGATTTTGGGGTGCCACAGTAATTACTAACCTACTATCAGCTATTCCTTATATTGGCAATTCAATTGTAGCCTGACTATGAGGCGGTTTCGCAGTAGATAACGCCACTCTTAATCGATTTTTCGTGTTCCACTTTATTTTACCATTTATTATTCTTCTCTTTACCCTAATTCACCTAATATTTTTACATAAAACAGGATCAAGAAACCCCCTTGGCCTCTCCTCTTATAATGCAACTATCCCCTTCCATCCTTATTACACTATAAAAGATCTTACAGGTGCTCTCATTAGTATCACCTTACTCTTAGTTCTAACACTAAATATCCCTAATATATTCCTAGAGCCTGACAATTTCATTCAAGCTAACCCACTAAGAACTCCCGCCCACATCAAACCA------------
+..............................
+lkaplipa:~/linux_tutorial$
+```
+Use `less` to read the file and move back and forth in the file with up and down arrows. Press q to exit
+
+```bash
+lkaplipa:~/linux_tutorial$ less Branchiomma.fasta
+```
+To see only specific parts of the file use the `head`, `tail` and `sed` commands. For example to see the first 2 lines execute:
+
+```bash
+lkaplipa:~/linux_tutorial$ head -n 2 Branchiomma.fasta
+>BR_001
+-------------CTTGGGGTCAAATAAGATTTTGGGGTGCCACAGTAATTACTAACCTACTATCAGCTATTCCTTATATTGGCAATTCAATTGTAGCCTGACTATGAGGCGGTTTCGCAGTAGATAACGCCACTCTTAATCGATTTTTCGTGTTCCACTTTATTTTACCATTTATTATTCTTCTCTTTACCCTAATTCACCTAATATTTTTACATAAAACAGGATCAAGAAACCCCCTTGGCCTCTCCTCTTATAATGCAACTATCCCCTTCCATCCTTATTACACTATAAAAGATCTTACAGGTGCTCTCATTAGTATCACCTTACTCTTAGTTCTAACACTAAATATCCCTAATATATTCCTAGAGCCTGACAATTTCATTCAAGCTAACCCACTAAGAACTCCCGCCCACATCAAACCA------------
+```
+
+To see the last 2 lines, execute
+
+```bash
+lkaplipa:~/linux_tutorial$ tail -n 3 Branchiomma.fasta
+----------------GAGGTCARATAAGATTTTGAGGTGCAACTGTTATTACTAATCTCCTTTCTGCCATCCCTTATATCGGCCAATCAATCGTAACTTGATTATGGGGGGGATTCGCAGTAGACAACGCTACCCTAAACCGATTTTTTATATTTCACTTCCTTCTTCCATTTATCCTAGCCTTCATATCCGGCCTACATCTTCTATTTCTTCATCAAACAGGCTCCAACAACCCATTAGGATTAAAGTCTACCTCCCTTATAATTCCCTTCCACCCCTACTACACAACCAAAGACCTTGTGGGAGCCCTCTTATTGATTTTCCTCCTCCTATTCCTTGCGCTCGCCTCCCCCTCGCTATTTCTTGACCCGGAAAATTTTATCCAGGCTAACCCCCTAGCTACCCCCACCCACATCAAAC--------------
+
+```
+To see the third line, execute:
+
+```bash
+lkaplipa:~/linux_tutorial$ sed -n "3p" Branchiomma.fasta
+>BR_002
+```
+To search a file for a specific word/phrase/symbol use the command `grep`
+
+```bash
+lkaplipa:~/linux_tutorial$ grep ">BR_102" Branchiomma.fasta
+>BR_102
 ```
 
 
+### `>` `>>` `|`
 
-## Newick tools
+To direct the output text of a program to a file with the `>` or the `>>` symbol.
 
-Newick tree definition: 
+```bash
+lkaplipa:~/linux_tutorial$ echo "Hello World"
+Hello World
+lkaplipa:~/linux_tutorial$ echo "Hello World" > test.txt
+lkaplipa:~/linux_tutorial$ ls
+Branchiomma.fasta test.txt
+lkaplipa:~/linux_tutorial$ cat test.txt
+Hello World
+lkaplipa:~/linux_tutorial$ echo "Goodbye World" >> test.txt
+lkaplipa:~/linux_tutorial$ cat test.txt
+Hello World
+Goodbye World
+lkaplipa:~/linux_tutorial$ echo "Hello New World" > test.txt
+Hello New World
+```
 
+To direct the output of one command to another use the pipe symbol `|`
 
-Newick-tools is a software written in C and it is meant to perform a multitude of operations on newick files and visualization of phylogenetic trees. Many of the operation were inspired by small tasks that are essential in species delimitation analyses. It can be particularly useful in handling many and large files and in automating operations (e.g. with simulated data)
+```bash
+lkaplipa:~/linux_tutorial$ cat Branchiomma.fasta | wc -l
+57
+```
+`wc` is a command that returns the number of line (combined with -l), the number of characters (combined with `-m`) etc. 
 
-## Installation 
+### Download and compile a software
 
-``` $ git clone https://github.com/xflouris/newick-tools.git ``` 
+It is very common to need to download the code of a software from a git repository and compile it in your computer. Most often its program provides specific instruction for doing that. For example we will download and compile a software called "Newick tools"  a software written in C and it is meant to perform a multitude of operations on newick files and visualization of phylogenetic trees. Many of the operation were inspired by small tasks that are essential in species delimitation analyses.
 
-``` $ cd newick-tools ```
+Installation:
 
-``` $ make ```
+``` bash
+lkaplipa:~/linux_tutorial$ pwd
+/home/lkaplipa/linux_tutorial/
+lkaplipa:~/linux_tutorial$ git clone https://github.com/xflouris/newick-tools.git
+lkaplipa:~/linux_tutorial$ cd newick-tools
+lkaplipa:~/linux_tutorial$ cd src
+lkaplipa:~/linux_tutorial$ make
+```
 
-## Basic functions
+Usage:
+Download this [newick tree](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/RAxML_bestTree.Branchiomma) in your "linux_tutorial" directory.
 
-show tree features:
+```bash
+ $ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --info
+```
 
+Extract all the tip names of the phylogeny 
 
+```bash
+ $ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --extract_tips
+```
 
+Root tree
 
-print the tree tips of a tree:
+```bash
+ $ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --output_file RAxML_bestTree.Branchiomma.rooted --root 
+```
 
-``` $ ./newick-tools --tree_file --output_file --extract_tips```
+Make tree binary (fully bifurcating)
 
-root tree
-
-``` $ ./newick-tools --tree_file --output_file --root ```
-
-make tree binary
-
-``` $ ./newick-tools --tree_file --output_file --make_binary ```
-
-
-
-
-
-
-    
-
-
-
-
-
- 
-
-
-
-
-
-
- 
-
-
-
-
+```bash
+$ newick-tools/src/newick-tools --tree_file --output_file --make_binary
+```
 
