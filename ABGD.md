@@ -30,26 +30,37 @@ $ cd Abgd
 $ make
 ``` 
 
-### 1.1. Infer alignment:
+## Exercise
+
+### Infer alignment:
+
 ```bash
 $ mafft BR_cob_57ind_no_out.fasta > BR_cob_57ind_no_out_mafft.fasta
 ```
+[BR_cob_57ind_no_out.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out.fasta)
 
-### 1.2. ABGD delimitation with some known distance threshold
+[BR_cob_57ind_no_out_mafft.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.fasta)
+
+### ABGD delimitation with some known distance threshold
+
 ```bash
 $ abgd -p 0.03 -P 0.03 -n 1 BR_cob_57ind_no_out_mafft.fasta
 ```
-GIVE GRAPHS and some explanations!!!!!!!!!!!!!
 
-### 1.2. ABGD delimitation with a range of some known distance thresholds
+### ABGD delimitation with a range of some known distance thresholds
 
 ```bash
 $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta
 ```
+output files:
 
-_**Q: How does the delimitation change with the different threshold values?**_
+[BR_cob_57ind_no_out_mafft.abgd.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.abgd.svg)
 
-### 1.3. ABGD delimitation with a range of some known distance thresholds and different proxies for the gap width
+[BR_cob_57ind_no_out_mafft.disthist.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.disthist.svg)
+
+[BR_cob_57ind_no_out_mafft.rank.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.rank.svg)
+
+### ABGD delimitation with a range of distance thresholds and proxies for the gap width
 
 ```bash
 $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 1
@@ -58,5 +69,7 @@ $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 2
 
 $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 3
 ```
+
+_**Q: How does the delimitation change with the different threshold values?**_
 
 _**Q: How does the delimitation change with the different values on the proxy of the gap width?**_
