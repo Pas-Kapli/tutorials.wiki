@@ -32,25 +32,26 @@ $ make
 
 ### Input files
 
-Fasta file not aligned
+Sequences in fasta format (not aligned).
 
-Filename    | Description
-------------|------------
-CHANGE FILES
-BR_cob_57ind_no_outgr.fasta link
-
-
-## ABGD delimitation with some known distance threshold
+## Crop delimitation
 
 ```bash
 $ CROPLinux -i BR_cob_57ind_no_outgr.fasta -o BR_cob_57ind_no_out.CROP -z 50 -s
 ```
 
+[BR_cob_57ind_no_outgr.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_outgr.fasta)
+
 -z defines the size of blocks (subsets of the original set of sequences). In this example the number of sequences is small, therefore this parameter does not make a difference, all 
 sequences can be compared within one block. In a large dataset (100s of sequences) different z parameters could result in different clusters.   
 
+***Output files:***
 
-Try other threshold values based on the following parameters:
+Unique sequences of the input fasta file in a list [list](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_outgr.fasta.unique.list) and in [fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_outgr.fasta.unique).
+
+Clusters of sequences in a [list](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_out.CROP.cluster.list) and [representative sequences per cluster](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_out.CROP.cluster.fasta) in fasta.
+
+### Try other threshold values based on the following parameters:
 
 
 parameters  | Cut-off threshold
