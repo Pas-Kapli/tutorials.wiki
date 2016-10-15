@@ -14,7 +14,11 @@ $ sudo make install
 ### 1.1. Infer alignment:
 ```$ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta ```
 
-_Need to be much more careful with the alignment when using datasets with many indels (e.g. 16S rRNA)_
+[mafft BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind.fasta)
+
+[BR_cob_57ind_mafft.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta)
+
+***Note:*** Need to be much more careful with the alignment when using datasets with many indels (e.g. 16S rRNA)
 
 ### 1.2. Remove identical sequences:
 ```$ raxmlHPC-PTHREADS-SSE3 -f c -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n read_alignment ```
@@ -25,7 +29,7 @@ On the screen and the RAxML_info.read_alignment file there is the following info
 Found 17 sequences that are exactly identical to other sequences in the alignment.
 Normally they should be excluded from the analysis.```	
 
-A reduced file is automatically created: BR_cob_57ind_mafft.fasta.reduced in phylip format 
+A reduced file is automatically created: [BR_cob_57ind_mafft.fasta.reduced](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced) in phylip format 
 
 Check the difference: 
 
@@ -41,7 +45,7 @@ _**Q: How many sequences were in the fasta file and how many are there in the re
 
 ``` $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced ```
 
-The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta
+The output file will be named [BR_cob_57ind_mafft.fasta.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced.fasta)
 
 ### 1.3. Infer phylogenetic tree with RAxML:
 
@@ -65,12 +69,18 @@ $ cd multi
 $ mptp --help
 ```
 
-#### Delimitation with the multi-rate algorithm
-
-_If the phylogeny is unrooted use the ``--outgroup taxon_name1,taxon_name2'' for rooting the phylogeny prior to the delimitation_
+#### Detect minimum branch length:
 
 ```bash
- $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop 
+ $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr_auto ../../BR_cob_57ind.reduced.fasta -output_file minbr 
+```
+
+#### Delimitation with the multi-rate algorithm
+
+_If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for rooting the phylogeny prior to the delimitation_
+
+```bash
+ $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 
 ```
 
 Check the output files:
@@ -81,32 +91,37 @@ Check the output files:
 
 _**Q: How many putative species are delimited?**_
 
-#### Detect minimum branch length:
+
+Re-run delimitation without taking the minimum branch length into account:
 
 ```bash
- $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr_auto ../../BR_cob_57ind.reduced.fasta -output_file minbr 
-``` 
-
-Re-run delimitation taking the minimum branch length into account:
-
-```bash
- $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 
+ $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop
 ```
 
-_**Q: Does the delimitation change when using the minimum branch length or the crop-outgroup command? Why? When would these options matter?**_
+_**Q: Does the delimitation change when not using the minimum branch length or the crop-outgroup command? Why? When would these options matter?**_
 
-**Repeat the exercise with the single-rate algorithm**
+**Repeat the exercise with the single-rate algorithm using the `--single` instead of the `--multi` option**
 
-_**Q: How do the results differ from the multi-rate PTP?**_ 
+_**Q: Does the delimitation change under the single-rate PTP?**_ 
 
 #### Support values:
 
-Perform MCMC sampling (proportional to the likelihood) for the multi and the single rate PTP:
+Perform MCMC sampling for the multi and the single rate PTP:
 
 ```bash
-$ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mcmc 10000000 --mcmc_log 1000000 --multi --mcmc_runs 2 --output_file mcmc_multi 
-$ firefox mcmc_multi.SOME_NUMBER.combined.svg
+$ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mcmc 10000000 --mcmc_log --mcmc_sample 50000 --multi --mcmc_runs 2 --output_file mcmc_multi --outgroup BR_076,BR_018 --outgroup_crop 
 ```
+**Output files**
+
+tree file with support values in [svg format (mcmc_multi.1476550918.combined.svg)](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.svg) and in [newick format (mcmc_multi.1476550918.combined.tree)](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.tree)
+
+Plot of the likelihood per mcmc step for the [multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.logl.svg)
+
+
+
+
+
 
 _**Q: Did the two runs converge?**_
+
 _**Q: Did the runs converge to the Maximum Likelihood solution?**_
