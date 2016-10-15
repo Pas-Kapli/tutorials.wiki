@@ -237,7 +237,7 @@ Visualize the results with plots:
 > plot(res_strict)
 ```
 
-Save the plots a [pdf file](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/gmyc_LN.pdf):
+Save the plots as a [pdf file](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/gmyc_LN.pdf):
 
 ```R
 > pdf("gmyc_strict.pdf")
