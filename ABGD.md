@@ -69,7 +69,3 @@ $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 2
 
 $ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 3
 ```
-
-_**Q: How does the delimitation change with the different threshold values?**_
-
-_**Q: How does the delimitation change with the different values on the proxy of the gap width?**_
