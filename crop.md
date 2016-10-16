@@ -56,12 +56,10 @@ Clusters of sequences in a [list](https://raw.githubusercontent.com/Pas-Kapli/as
 
 parameters  | Cut-off threshold
 ------------|-------------------
-l=0.2 u=0.5 | 1%
-l=0.5 u=1.0 | 2%
-l=1.0 u=1.5 | 3%
-l=1.5 u=2.5 | 5%
-l=3 u=4     | 8%
-l=4 u=5     | 10%
+-l 0.2 -u 0.5 | 1%
+-l 0.5 -u 1.0 | 2%
+-l 1.0 -u 1.5 | 3%
+
 
 _***Q: How do the thresholds change the delimitation?***_
 
