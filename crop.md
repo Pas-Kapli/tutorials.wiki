@@ -14,7 +14,6 @@ until one of the following requirements is met:
 3. The process has been running for N times, where N is a predetermined threshold (defined by the parameter ***-m***).
 
 
-
 ## Software:
 
 Crop is available as a standalone [software](https://github.com/tingchenlab/CROP) implemented in C.
@@ -34,7 +33,7 @@ $ make
 
 Sequences in fasta format (not aligned).
 
-## Crop delimitation
+## Exercise Crop delimitation
 
 ```bash
 $ CROPLinux -i BR_cob_57ind_no_outgr.fasta -o BR_cob_57ind_no_out.CROP -z 50 -s
@@ -59,9 +58,3 @@ parameters  | Cut-off threshold
 -l 0.2 -u 0.5 | 1%
 -l 0.5 -u 1.0 | 2%
 -l 1.0 -u 1.5 | 3%
-
-
-_***Q: How do the thresholds change the delimitation?***_
-
-
-
