@@ -1,3 +1,8 @@
+## Introduction (m)ptp
+
+PTP takes as input a phylogenetic tree and tries to determine the transition point  from  a  between-  to  a  within-species  process. The single rate PTP  assumes that the branch lengths of the phylogenetic tree can be split in two clusters, fitting two distinct exponential distributions; one corresponding to the speciation and one to the coalescent  process. The newly introduced mPTP assumes that the branch lengths of each putative species may form different clusters and therefore it assumes each may fit a distinct exponential distribution.
+
+
 ## Commands for installing mptp
 
 ```bash
@@ -116,10 +121,6 @@ $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mc
 tree file with support values in [svg format (mcmc_multi.1476550918.combined.svg)](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.svg) and in [newick format (mcmc_multi.1476550918.combined.tree)](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.tree)
 
 Plot of the likelihood per mcmc step for the [multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.logl.svg)
-
-
-
-
 
 
 _**Q: Did the two runs converge?**_
