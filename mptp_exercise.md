@@ -13,10 +13,9 @@ $ ./configure
 $ make
 $ sudo make install
 ```
+## Exercise
 
-## Data pre-processing
-
-### 1.1. Infer alignment:
+### Infer alignment:
 ```$ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta ```
 
 [mafft BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind.fasta)
@@ -25,7 +24,7 @@ $ sudo make install
 
 ***Note:*** Need to be much more careful with the alignment when using datasets with many indels (e.g. 16S rRNA)
 
-### 1.2. Remove identical sequences:
+### Remove identical sequences:
 ```$ raxmlHPC-PTHREADS-SSE3 -f c -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n read_alignment ```
 
 On the screen and the RAxML_info.read_alignment file there is the following information 
@@ -52,7 +51,7 @@ _**Q: How many sequences were in the fasta file and how many are there in the re
 
 The output file will be named [BR_cob_57ind_mafft.fasta.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced.fasta)
 
-### 1.3. Infer phylogenetic tree with RAxML:
+### Infer phylogenetic tree with RAxML:
 
 ```bash
  $ raxmlHPC-PTHREADS-SSE3 -s BR_cob_57ind_mafft.fasta.reduced -m GTRGAMMA -n Branchiomma -p $RANDOM -T 2 -o BR_076,BR_018 
@@ -65,7 +64,7 @@ _Using the -o argument we retrieve a rooted phylogeny, if not then we can root i
  $ mv RAxML* raxml
 ```
 
-### _"Species"_ delimitation with mptp:
+### _"Species"_ delimitation with (m)ptp:
 
 Check the mptp options:
 
@@ -90,24 +89,16 @@ _If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for r
 
 Check the output files:
 
-``` $ firefox Branchiomma_mptp_multi.svg ```
-
-``` $ nano Branchiomma_mptp_multi.txt ```
-
-_**Q: How many putative species are delimited?**_
-
-
-Re-run delimitation without taking the minimum branch length into account:
-
 ```bash
- $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop
+$ firefox Branchiomma_mptp_multi.svg
+
+$ nano Branchiomma_mptp_multi.txt 
 ```
 
-_**Q: Does the delimitation change when not using the minimum branch length or the crop-outgroup command? Why? When would these options matter?**_
+[Branchiomma_mptp_multi.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/Branchiomma_mptp_multi.svg)
+[Branchiomma_mptp_multi.txt](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/Branchiomma_mptp_multi.txt)
 
 **Repeat the exercise with the single-rate algorithm using the `--single` instead of the `--multi` option**
-
-_**Q: Does the delimitation change under the single-rate PTP?**_ 
 
 #### Support values:
 
@@ -120,9 +111,6 @@ $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mc
 
 tree file with support values in [svg format (mcmc_multi.1476550918.combined.svg)](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.svg) and in [newick format (mcmc_multi.1476550918.combined.tree)](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.combined.tree)
 
-Plot of the likelihood per mcmc step for the [multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.logl.svg)
+[Plot of the likelihood per mcmc step for the multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1476550918.logl.svg)
 
-
-_**Q: Did the two runs converge?**_
-
-_**Q: Did the runs converge to the Maximum Likelihood solution?**_
+_**Q: Did the two runs converge to the same score/solution?**_
