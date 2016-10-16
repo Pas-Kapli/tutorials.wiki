@@ -248,7 +248,4 @@ Hit <Return> to see next plot:
 > dev.off()
 ```
 
-***Perform the GMYC species delimiation with the BR_cob_57ind.reduced_LN.tre***
-
-_***Q: Is the species delimitation the same for the two input trees? Why?***_
-
+**Perform the GMYC species delimiation with the [BR_cob_57ind.reduced_LN.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.reduced_LN.tre)**
