@@ -1,13 +1,13 @@
-[Home](https://github.com/Pas-Kapli/tutorials/wiki)
+#### [Home](https://github.com/Pas-Kapli/tutorials/wiki)
 
-[Main Tutorial Task](https://github.com/Pas-Kapli/tutorials/wiki/Task)
+#### [Main Tutorial Task](https://github.com/Pas-Kapli/tutorials/wiki/Task)
 
-[ABGD](https://github.com/Pas-Kapli/tutorials/wiki/ABGD)
+#### [ABGD](https://github.com/Pas-Kapli/tutorials/wiki/ABGD)
 
-[Vsearch](https://github.com/Pas-Kapli/tutorials/wiki/vsearch)
+#### [Vsearch](https://github.com/Pas-Kapli/tutorials/wiki/vsearch)
 
-[Crop](https://github.com/Pas-Kapli/tutorials/wiki/crop)
+#### [Crop](https://github.com/Pas-Kapli/tutorials/wiki/crop)
 
-[GMYC](https://github.com/Pas-Kapli/tutorials/wiki/gmyc_exercise)
+#### [GMYC](https://github.com/Pas-Kapli/tutorials/wiki/gmyc_exercise)
 
-[PTP](https://github.com/Pas-Kapli/tutorials/wiki/mptp_exercise)
+#### [PTP](https://github.com/Pas-Kapli/tutorials/wiki/mptp_exercise)
