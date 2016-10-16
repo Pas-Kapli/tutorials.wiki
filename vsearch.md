@@ -44,41 +44,32 @@ option (e.g., `--id 0.97`). The input sequences are either processed in the user
 
 ## Delimitation with Vsearch
 
-Vsearch is sensitive to two parameters: the distance threshold value (`--id`) and the order of sequences. Vsearch offers multiple options for controlling the 
+Vsearch is sensitive to two parameters: the distance threshold value (`--id`) and the order of sequences. As mentioned earlier Vsearch offers multiple options for controlling the order of sequences (`--cluster_smallmem`, `--cluster_fast`, `--cluster_size`). 
 
+Input file: [BR_cob_57ind_no_outgr.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/vsearch/BR_cob_57ind_no_outgr.fasta)
 
 ```bash
-vsearch --cluster_fast BR_cob_57ind_no_outgr.fasta --id 0.97 --centroids centroids-cf.fa --msaout msaout-cf.txt
+vsearch --cluster_fast BR_cob_57ind_no_outgr.fasta --id 0.97 --centroids BR_centroids-cf-97.fa --msaout BR_msaout-cf-97.txt
 ```
 
 ```bash
-vsearch --cluster_smallmem BR_cob_57ind_no_outgr.fasta --usersort --id 0.97 --centroids centroids-sm.fa --msaout msaout-sm.txt
+vsearch --cluster_smallmem BR_cob_57ind_no_outgr.fasta --usersort --id 0.97 --centroids BR_centroids-sm-97.fa --msaout BR_msaout-sm-97.txt
 ```
 
 ```bash
-vsearch --cluster_size BR_cob_57ind_no_outgr.fasta --id 0.97 --centroids centroids-sz.fa --msaout msaout-sz.txt
+vsearch --cluster_size BR_cob_57ind_no_outgr.fasta --id 0.97 --centroids BR_centroids-sz-97.fa --msaout BR_msaout-sz-97.txt
 ```
 
 **Note:** When using ``--cluster_smallmem`, option `--usersort` indicates that sequences are not pre-sorted by length. 
 
+### Re-run the delimitations using `--id 0.99` and `--id 0.98`
 
-#### Input files
+### Re-do the exercise for _Carabus_ using this [input file](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/vsearch/Carabus_no_out.fas)
 
-Filename    | Description
-------------|------------
-CHANGE FILES
-[Anolis.fas](https://raw.githubusercontent.com/Pas-Kapli/tutorials/master/data/vsearch/Anolis.fas?token=ABNm6Rq0F5Vlh3bzUcs8wjqE9asjK1gvks5YBzzUwA%3D%3D)  | Input sequences
 
 #### Produced output files
 
-Filename    | Description
-------------|------------
-[centroids-cf.fa](place link)  | Centroids for `--cluster_fast`
-[centroids-sm.fa](place link)  | Centroids for `--cluster_smallmem`
-[centroids-sz.fa](place link)  | Centroids for `--cluster_size`
-[msaout-cf.fa](place link) | Clusters for `--cluster_fast`
-[msaout-sm.fa](place link) | Clusters for `--cluster_smallmem`
-[msaout-sz.fa](place link) | Clusters for `--cluster_size`
+Download all output files for [_Branchiomma_](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/vsearch) and for [_Carabus_](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/vsearch)
 
 ## More information on VSEARCH
 
