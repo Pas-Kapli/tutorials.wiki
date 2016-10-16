@@ -1,5 +1,7 @@
 ## [Basic Linux Intro](https://github.com/Pas-Kapli/tutorials/wiki/linux)
 
+## [Main Task of Tutorial](https://github.com/Pas-Kapli/tutorials/wiki/Task)
+
 ## Distance Based Delimitation Methods
 * [ABGD](https://github.com/Pas-Kapli/tutorials/wiki/ABGD)
 * [Vsearch](https://github.com/Pas-Kapli/tutorials/wiki/vsearch)
