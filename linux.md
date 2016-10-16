@@ -1,17 +1,17 @@
 ## Introduction
 
-Many of the species delimitation tools and auxiliary tools (alignment, phylogenetic inference) are available in easy to use web-services. However, basic knowledge of Linux systems is important in 
+Many of the species delimitation tools and auxiliary tools (alignment, phylogenetic inference) are available in easy to use web-services. However, the standalone versions of the software used in a Unix environment allow us: 
 
-1. Exploiting the full spectrum of software and their options
-2. Handling large files 
-3. Performing the analyses more efficiently
+1. Exploit the full spectrum of software options
+2. Handle large files 
+3. Perform the analyses more efficiently
 
 ## Tutorial
 
-This tutorial covers basic unix commands that cover the needs for running species delimitation methods 
+This tutorial covers basic Unix commands that cover the needs for running species delimitation methods 
 from the command line.
 
-Open a UNIX terminal window, click on the "Terminal" icon. A terminal window will appear with a $ prompt, waiting for you to start entering commands:
+Open a UNIX terminal window, click on the "Terminal" icon. A terminal window will appear with a "$" prompt, waiting for you to start entering commands:
 
 ```bash
 lkaplipa:~$
@@ -31,7 +31,7 @@ To find out what files and folders are in your working directory execute the `ls
 lkaplipa:~$ ls
 Documents/ Music/ Analyses/ list.txt 
 ```
-To create a new directory execute the `mkdir` command (stands for make directory):
+To create a new directory execute the `mkdir` command (stands for "make directory"):
 
 ```bash
 lkaplipa:~$ mkdir linux_tutorial
@@ -52,7 +52,7 @@ lkaplipa:~$ cd ..                            [`cd ..` gets you to the parent dir
 lkaplipa:~$ pwd 
 /home/lkaplipa/
 lkaplipa:~$ cd linux_tutorial/
-lkaplipa:~/linux_tutorial$ cd                [`cd` alone takes you to the home directory]
+lkaplipa:~/linux_tutorial$ cd                [`cd` takes you to the home directory]
 lkaplipa:~$ pwd 
 /home/lkaplipa/
 ```
@@ -61,7 +61,7 @@ The `~` sign stands for your home directory so "~/linux_tutorial" == "/home/lkap
 
 ### `cp` `mv` `rm` `rmdir`
 
-Download the file [BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/BR_cob_57ind.fasta) in your home directory, and then copy it with `cp` to your linux_tutorial directory
+Download the file [BR_cob_57ind.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/BR_cob_57ind.fasta) in your home directory, and then copy it with `cp` to your linux_tutorial directory.
 
 ```bash
 lkaplipa:~/linux_tutorial$ cp ~/BR_cob_57ind.fasta ~/linux_tutorial
@@ -176,7 +176,7 @@ lkaplipa:~/linux_tutorial$ cat Branchiomma.fasta | wc -l
 
 ### Download and compile a software
 
-It is very common to need to download the code of a software from a git repository and compile it in your computer. Most often its program provides specific instruction for doing that. For example we will download and compile a software called "Newick tools"  a software written in C and it is meant to perform a multitude of operations on newick files and visualization of phylogenetic trees. Many of the operation were inspired by small tasks that are essential in species delimitation analyses.
+It is very common to need to download the code of a software from a git repository and compile it in your computer. Most often each program provides specific instruction for doing that. For example we will download and compile a software called "Newick tools"  a software written in C and it is meant to perform a multitude of operations on newick files and visualization of phylogenetic trees. Many of the operation were inspired by small tasks that are essential in species delimitation analyses.
 
 Installation:
 
