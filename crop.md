@@ -36,7 +36,7 @@ Sequences in fasta format (not aligned).
 ## Exercise Crop delimitation
 
 ```bash
-$ CROPLinux -i BR_cob_57ind_no_outgr.fasta -o BR_cob_57ind_no_out.CROP -z 50 -s
+$ CROPLinux -i BR_cob_57ind_no_outgr.fasta -o BR_cob_57ind_no_out.CROP -z 50 -l 1.0 -u 1.5
 ```
 
 [BR_cob_57ind_no_outgr.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/crop/BR_cob_57ind_no_outgr.fasta)
