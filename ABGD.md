@@ -50,7 +50,7 @@ $ abgd -p 0.03 -P 0.03 -n 1 BR_cob_57ind_no_out_mafft.fasta
 ### ABGD delimitation with a range of some known distance thresholds
 
 ```bash
-$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta
+$ abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta
 ```
 output files:
 
