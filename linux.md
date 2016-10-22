@@ -91,13 +91,20 @@ lkaplipa:~/linux_tutorial$ rm Branchiomma.fasta
 lkaplipa:~/linux_tutorial$ ls
 Branchiomma2.fasta
 ```
-**Task**: Create a new directory called "test", enter the "test" directory, copy the "Branchiomma2.fasta" file in "test", return to the directory "linux_tutorial". Try to delete the directory with `rm` or `rmdir`. 
+**Task1**: Create a new directory called "test", enter the "test" directory, copy the "Branchiomma2.fasta" file in "test", return to the directory "linux_tutorial". Try to delete the directory with `rm` or `rmdir`. 
 
 What is the problem? Try the following command to find the solution:
 
 ```bash
 lkaplipa:~/linux_tutorial$ man rm 
 ```
+
+**Task2**: In your home directory create the "workshop_exercises" folder and its sub-folder as follows: 
+
+![tree](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/misc/tree.png)
+
+Advanced tip: Check the `-p` option in the `mkdir` man page.
+
 
 ### `cat` `less` `head` `tail` `sed` `grep`
 
@@ -173,6 +180,59 @@ lkaplipa:~/linux_tutorial$ cat Branchiomma.fasta | wc -l
 57
 ```
 `wc` is a command that returns the number of line (combined with -l), the number of characters (combined with `-m`) etc. 
+
+### `sort` `uniq`
+
+Download the file [carabus_species.txt](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/misc/carabus_species.txt) in your linux_tutorial directory.
+
+check the first 10 lines
+```bash
+lkaplipa:~/linux_tutorial$ cat carabus_species.txt | head -n 10
+Carabus jankowskii
+Carabus jankowskii
+Carabus smaragdinus
+Carabus koreanus
+Carabus seishinensis
+Carabus semiopacus
+Carabus arboreus
+Carabus auronitens
+Carabus taedatus
+Carabus arboreus
+```
+
+sort the names of the file alphabetically:
+```bash
+lkaplipa:~/linux_tutorial$ cat carabus_species.txt | sort | head -n 10
+Carabus abbreviatus
+Carabus abbreviatus
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+Carabus albrechti
+```
+
+find the unique names:
+```bash
+lkaplipa:~/linux_tutorial$ cat carabus_species.txt | sort | uniq | head -n 10
+Carabus abbreviatus
+Carabus albrechti
+Carabus alpestris
+Carabus arboreus
+Carabus arcensis
+Carabus auronitens
+Carabus canaliculatus
+Carabus cancellatus
+Carabus catenulatus
+Carabus chamissonis
+```
+
+**Task3:** sort the species names in the carabus_species.txt, find the unique ones and write them in a new file called
+carabus_species_sorted_uniq.txt 
+
 
 ### Download and compile a software
 
