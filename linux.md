@@ -176,10 +176,10 @@ Hello New World
 To direct the output of one command to another use the pipe symbol `|`
 
 ```bash
-lkaplipa:~/linux_tutorial$ cat Branchiomma.fasta | wc -l
+lkaplipa:~/linux_tutorial$ grep ">" Branchiomma.fasta | wc -l
 57
 ```
-`wc` is a command that returns the number of line (combined with -l), the number of characters (combined with `-m`) etc. 
+`wc` is a command that returns the number of lines (combined with -l), the number of characters (combined with `-m`), of words (combined with `-w`) etc. **What is the output of the above command?** 
 
 ### `sort` `uniq`
 
@@ -187,7 +187,7 @@ Download the file [carabus_species.txt](https://raw.githubusercontent.com/Pas-Ka
 
 check the first 10 lines
 ```bash
-lkaplipa:~/linux_tutorial$ cat carabus_species.txt | head -n 10
+lkaplipa:~/linux_tutorial$ head -n 10 carabus_species.txt
 Carabus jankowskii
 Carabus jankowskii
 Carabus smaragdinus
@@ -202,7 +202,7 @@ Carabus arboreus
 
 sort the names of the file alphabetically:
 ```bash
-lkaplipa:~/linux_tutorial$ cat carabus_species.txt | sort | head -n 10
+lkaplipa:~/linux_tutorial$ sort carabus_species.txt | head -n 10
 Carabus abbreviatus
 Carabus abbreviatus
 Carabus albrechti
@@ -217,21 +217,25 @@ Carabus albrechti
 
 find the unique names:
 ```bash
-lkaplipa:~/linux_tutorial$ cat carabus_species.txt | sort | uniq | head -n 10
-Carabus abbreviatus
-Carabus albrechti
-Carabus alpestris
+lkaplipa:~/linux_tutorial$ uniq carabus_species.txt | head -n 10
+Carabus jankowskii
+Carabus smaragdinus
+Carabus koreanus
+Carabus seishinensis
+Carabus semiopacus
 Carabus arboreus
-Carabus arcensis
 Carabus auronitens
-Carabus canaliculatus
-Carabus cancellatus
-Carabus catenulatus
-Carabus chamissonis
+Carabus taedatus
+Carabus arboreus
+Carabus kyushuensis
 ```
+
+**Is the output what we expect it to be?**
 
 **Task3:** sort the species names in the carabus_species.txt, find the unique ones and write them in a new file called
 carabus_species_sorted_uniq.txt 
+
+**Hint:** What is the difference among `sort -u`, `sort | uniq` and `uniq` 
 
 
 ### Download and compile a software
@@ -273,4 +277,3 @@ Make tree binary (fully bifurcating)
 ```bash
 $ newick-tools/src/newick-tools --tree_file --output_file --make_binary
 ```
-
