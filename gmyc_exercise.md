@@ -79,6 +79,8 @@ Convert phylip to fasta:
 $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced
 ```
 
+[phylip_to_fasta.py](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/misc/fasta_to_phylip.py)
+
 The output file will be named BR_cob_57ind_mafft.fasta.reduced.fasta, rename it into [BR_cob_57ind.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.reduced.fasta):
 
 ```bash 
