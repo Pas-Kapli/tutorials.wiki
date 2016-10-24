@@ -8,7 +8,7 @@ Many of the species delimitation tools and auxiliary tools (alignment, phylogene
 
 ## Tutorial
 
-This tutorial covers basic Unix commands that cover the needs for running species delimitation methods 
+This tutorial covers basic Unix commands that are sufficient for running species delimitation methods 
 from the command line.
 
 Open a UNIX terminal window, click on the "Terminal" icon. A terminal window will appear with a "$" prompt, waiting for you to start entering commands:
