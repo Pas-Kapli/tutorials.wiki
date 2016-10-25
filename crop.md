@@ -67,7 +67,7 @@ Find the output files for all the threshold values here: [threshold1](https://gi
 
 **Repeat the exercise for the [_Carabus_ sequences](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/crop/Carabus_no_out.fas).**
 
-Don't forget to work in the right directory: ~/workshop_exercises/distance_methods/branchiomma/vsearch
+Don't forget to work in the right directory: ~/workshop_exercises/distance_methods/branchiomma/crop
 
 This might be taking a bit long.. check the output files here: [threshold1](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold1), [threshold2](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold2), [threshold3](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold3) 
 
