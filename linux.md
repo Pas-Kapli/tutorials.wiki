@@ -269,11 +269,11 @@ Extract all the tip names of the phylogeny
 Root tree
 
 ```bash
- $ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --output_file RAxML_bestTree.Branchiomma.rooted --root 
+ $ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --output_file RAxML_bestTree.Branchiomma.rooted --root BR_076,BR_018
 ```
 
 Make tree binary (fully bifurcating)
 
 ```bash
-$ newick-tools/src/newick-tools --tree_file --output_file --make_binary
+$ newick-tools/src/newick-tools --tree_file RAxML_bestTree.Branchiomma --output_file RAxML_bestTree.Branchiomma.binary --make_binary
 ```
