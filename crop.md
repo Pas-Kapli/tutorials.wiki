@@ -33,7 +33,11 @@ $ make
 
 Sequences in fasta format (not aligned).
 
-## Exercise Crop delimitation
+## Exercise: delimitation with Crop
+
+Working directory: ~/workshop_exercises/distance_methods/branchiomma/crop
+
+Note: If you didn't create this directory during the linux tutorial create it now using `mkdir` 
 
 ```bash
 $ CROPLinux -i BR_cob_57ind_no_outgr.fasta -o BR_cob_57ind_no_out.CROP -z 50 -l 1.0 -u 1.5
@@ -62,6 +66,8 @@ parameters  | Cut-off threshold
 Find the output files for all the threshold values here: [threshold1](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold1), [threshold2](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold2), [threshold3](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold3)
 
 **Repeat the exercise for the [_Carabus_ sequences](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/crop/Carabus_no_out.fas).**
+
+Don't forget to work in the right directory: ~/workshop_exercises/distance_methods/branchiomma/vsearch
 
 This might be taking a bit long.. check the output files here: [threshold1](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold1), [threshold2](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold2), [threshold3](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold3) 
 
