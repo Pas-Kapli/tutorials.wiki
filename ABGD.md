@@ -45,27 +45,39 @@ $ mafft BR_cob_57ind_no_out.fasta > BR_cob_57ind_no_out_mafft.fasta
 
 ```bash
 $ abgd -p 0.03 -P 0.03 -n 1 BR_cob_57ind_no_out_mafft.fasta
+Partition 1 : 10 / 10 groups with / out recursion for P= 0.030000
+---------------------------------
+Results file are :
+Graphic svg file sumarizing this abgd run: ./BR_cob_57ind_no_out_mafft.abgd.svg
+Graphic distance histogram svg file : ./BR_cob_57ind_no_out_mafft.disthist.svg
+Graphic rank distance svg file : ./BR_cob_57ind_no_out_mafft.rank.svg
+---------------------------------
 ```
 
 ### ABGD delimitation with a range of distance thresholds
 
 ```bash
-$ abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta
+$ abgd -p 0.001 -P 0.3 BR_cob_57ind_no_out_mafft.fasta
 ```
 output files:
 
-[BR_cob_57ind_no_out_mafft.abgd.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.abgd.svg)
+[BR_cob_57ind_no_out_mafft.abgd.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.abgd1.svg)
 
 [BR_cob_57ind_no_out_mafft.disthist.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.disthist.svg)
 
 [BR_cob_57ind_no_out_mafft.rank.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/abgd/BR_cob_57ind_no_out_mafft.rank.svg)
 
-### ABGD delimitation with a range of distance thresholds and proxies for the gap width
+### ABGD delimitation with a range of distance thresholds and proxies for the gap width (optional)
 
 ```bash
-$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 1
+$ abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 1
 
-$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 2
+$ abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 2
 
-$ ../abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 3
+$ abgd -p 0.001 -P 0.1 BR_cob_57ind_no_out_mafft.fasta -X 3
 ```
+
+Repeat the exercise for the [_Carabus_ alignment](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/abgd/Carabus_no_out.fas)
+
+Download the output files [here](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/abgd)  
+
