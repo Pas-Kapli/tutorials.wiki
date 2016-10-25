@@ -58,3 +58,10 @@ parameters  | Cut-off threshold
 -l 0.2 -u 0.5 | 1%
 -l 0.5 -u 1.0 | 2%
 -l 1.0 -u 1.5 | 3%
+
+Find the output files for all the threshold values here: [threshold1](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold1), [threshold2](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold2), [threshold3](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Branchiomma/crop/threshold3)
+
+**Repeat the exercise for the [_Carabus_ sequences](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/crop/Carabus_no_out.fas).**
+
+This might be taking a bit long.. check the output files here: [threshold1](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold1), [threshold2](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold2), [threshold3](https://github.com/Pas-Kapli/assets/tree/master/tutorials/Norway2016/data/Carabus/crop/threshold3) 
+
