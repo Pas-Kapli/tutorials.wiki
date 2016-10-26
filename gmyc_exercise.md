@@ -45,6 +45,10 @@ We will also need:
 
 [Tracer](http://tree.bio.ed.ac.uk/software/tracer/)
 
+[mafft](http://mafft.cbrc.jp/alignment/software/linux.html)
+
+[RAxML](https://github.com/stamatak/standard-RAxML)
+
 ## 1.1. Estimate alignment 
 
 ```bash
@@ -98,7 +102,7 @@ that GMYC provides the best results when combined with Beast ultrametric trees (
 
 Start Beauti 
 ```bash
-$ path_to_beast_folder/BEASTv1.8.2/bin/beauti
+$ ~/phylogeny/BEASTv1.8.2/bin/beauti
 ```
 File -> Import Data and select the fasta file BR_cob_57ind.reduced.fasta
 
@@ -108,7 +112,6 @@ in the ideal case you should run a model selection (e.g. with [jModelTest](https
 ***Tab _"Clocks"_***: For the exercise we will first use the *"Clock model: Strict"*
 
 The "Lognormal relaxed clock" assumes that the evolutionary rate may vary across the tree according to a log-normal distribution. This option is suitable when we expect that many species are involved in the phylogeny that may evolve at different rates. However, if the dataset includes only few and closely related species the strict clock might be a good option too. This model is simpler and assumes that the substitution rate is constant across the entire tree.
-
 
 ***Tab _"Trees"_***: For the exercise we will use the *"Speciation: Yule process"*
 
@@ -127,7 +130,7 @@ and save the [BR_cob_57ind.reduced_Strict.xml](https://raw.githubusercontent.com
 ### 1.4.2 Run Beast
 
 ```bash
-$ path_to_beast_folder/BEASTv1.8.2/bin/beast -beagle_off BR_cob_57ind.reduced_Strict.xml
+$ ~/phylogeny/BEASTv1.8.2/bin/beast -beagle_off BR_cob_57ind.reduced_Strict.xml
 ```
 omit the -beagle_off option if the beagle library is available
 
@@ -135,21 +138,27 @@ omit the -beagle_off option if the beagle library is available
 ### 1.4.3 Check the performance of each run with Tracer:
 
 ```bash
-$ path_to_tracer/Tracer_v1.6/bin/tracer BR_cob_57ind.reduced_Strict.log
+$ tracer BR_cob_57ind.reduced_Strict.log
 ```
 [BR_cob_57ind.reduced_Strict.log](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.log)
 
 [BR_cob_57ind.reduced_LN.log](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.log)
 
+In a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached. When this is not happening we could try running the analysis longer, sample more frequently, make sure that are priors are appropriate and that there is not something wrong with our data. 
 
-In a good run the ESS values will be high (> 200) and the trace plot for all the parameters should show that a certain plateau was reached
+Posterior trees under the strict clock: [BR_cob_57ind.reduced_Strict.trees.gz](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.trees.gz?raw=true) and under the relaxed log-normal: [BR_cob_57ind.reduced_LN.trees.gz](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.trees.gz?raw=true)
+
+Extract the tree files:
+
+```bash
+$ gzip -d BR_cob_57ind.reduced_Strict.trees.gz
+```
 
 ### 1.4.4 Calculate the Maximum Clade Credibility Tree with Treeannotator 	
 
 ```bash
-$ ~/SOFTWARE/BEASTv1.8.2/bin/treeannotator -heights median -burninTrees 1000 BR_cob_57ind.reduced_Strict.trees BR_cob_57ind.reduced_Strict.tre
+$ ~/phylogeny/BEASTv1.8.2/bin/treeannotator -heights median -burninTrees 1000 BR_cob_57ind.reduced_Strict.trees BR_cob_57ind.reduced_Strict.tre
 ```
-Posterior trees under the strict clock: [BR_cob_57ind.reduced_Strict.trees](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_Strict.trees.gz?raw=true) and under the relaxed log-normal: [BR_cob_57ind.reduced_LN.trees.gz](https://github.com/Pas-Kapli/assets/blob/master/tutorials/Norway2016/data/Branchiomma/gmyc/beast/BR_cob_57ind.reduced_LN.trees.gz?raw=true)
 
 Check the output tree with figtree:
 ```bash
@@ -250,4 +259,5 @@ Hit <Return> to see next plot:
 > dev.off()
 ```
 
-**Perform the GMYC species delimiation with the [BR_cob_57ind.reduced_LN.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.reduced_LN.tre)**
+**Perform the GMYC species delimiation with the [BR_cob_57ind.reduced_LN.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/gmyc/BR_cob_57ind.reduced_LN.tre) and the [Carabus_mafft_Strict_HKY.tre](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Carabus/gmyc/Carabus_mafft_Strict_HKY.tre)**
+
