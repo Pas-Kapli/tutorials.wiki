@@ -49,6 +49,12 @@ We will also need:
 
 [RAxML](https://github.com/stamatak/standard-RAxML)
 
+# Exercise: Species delimitation with the single-threshold GMYC
+
+Working directory: ~/workshop_exercises/distance_methods/branchiomma/gmyc
+
+Note: If you didn't create this directory during the linux tutorial create it now using mkdir 
+
 ## 1.1. Estimate alignment 
 
 ```bash
