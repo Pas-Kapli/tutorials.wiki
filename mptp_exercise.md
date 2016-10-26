@@ -13,7 +13,11 @@ $ ./configure
 $ make
 $ sudo make install
 ```
-## Exercise
+## Exercise: Species delimitation with mptp
+
+Working directory: ~/workshop_exercises/distance_methods/branchiomma/gmyc
+
+Note: If you didn't create this directory during the linux tutorial create it now using `mkdir`  
 
 ### Infer alignment:
 ```$ mafft BR_cob_57ind.fasta > BR_cob_57ind_mafft.fasta ```
@@ -57,14 +61,14 @@ The output file will be named [BR_cob_57ind_mafft.fasta.reduced.fasta](https://r
  $ raxmlHPC-PTHREADS-SSE3 -s BR_cob_57ind_mafft.fasta.reduced -m GTRGAMMA -n Branchiomma -p $RANDOM -T 2 -o BR_076,BR_018 
 ```
 
-_Using the -o argument we retrieve a rooted phylogeny, if not then we can root it with mptp later_
+_By using the -o argument we retrieve a rooted phylogeny, we can also root it with mptp later_
 
 ```bash
  $ mkdir raxml multi single
  $ mv RAxML* raxml
 ```
 
-### _"Species"_ delimitation with (m)ptp:
+### Run (m)ptp:
 
 Check the mptp options:
 
