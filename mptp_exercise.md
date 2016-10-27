@@ -52,6 +52,8 @@ _**Q: How many sequences were in the fasta file and how many are there in the re
 
 ``` $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced ```
 
+[phylip_to_fasta.py](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/misc/phylip_to_fasta.py)
+
 The output file will be named [BR_cob_57ind_mafft.fasta.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced.fasta)
 
 ### Infer phylogenetic tree with RAxML:
