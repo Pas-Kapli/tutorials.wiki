@@ -43,7 +43,6 @@ Check the difference:
 
 ```bash
 $ head -n 1 BR_cob_57ind_mafft.fasta.reduced
-$ grep ">"
 $ grep ">" BR_cob_57ind_mafft.fasta | wc -l 
 ```
 
