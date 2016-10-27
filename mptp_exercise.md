@@ -92,6 +92,8 @@ _If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for r
  $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 
 ```
 
+[RAxML_bestTree.Branchiomma](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/raxml/RAxML_bestTree.Branchiomma)
+
 Check the output files:
 
 ```bash
