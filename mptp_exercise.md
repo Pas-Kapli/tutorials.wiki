@@ -81,7 +81,7 @@ $ mptp --help
 #### Detect minimum branch length:
 
 ```bash
- $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr_auto ../../BR_cob_57ind.reduced.fasta -output_file minbr 
+ $ mptp --tree_file RAxML_bestTree.Branchiomma --minbr_auto BR_cob_57ind.reduced.fasta -output_file minbr 
 ```
 
 #### Delimitation with the multi-rate algorithm
@@ -93,6 +93,8 @@ _If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for r
 ```
 
 [RAxML_bestTree.Branchiomma](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/raxml/RAxML_bestTree.Branchiomma)
+
+[BR_cob_57ind_mafft.fasta.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced.fasta)
 
 Check the output files:
 
