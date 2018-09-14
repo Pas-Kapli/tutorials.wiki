@@ -28,38 +28,12 @@ Note: If you didn't create this directory during the linux tutorial create it no
 
 ***Note:*** Need to be much more careful with the alignment when using datasets with many indels (e.g. 16S rRNA)
 
-### Remove identical sequences:
-```$ raxmlHPC-PTHREADS-SSE3 -f c -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n read_alignment ```
-
-On the screen and the RAxML_info.read_alignment file there is the following information 
-
-```IMPORTANT WARNING
-Found 17 sequences that are exactly identical to other sequences in the alignment.
-Normally they should be excluded from the analysis.```	
-
-A reduced file is automatically created: [BR_cob_57ind_mafft.fasta.reduced](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced) in phylip format 
-
-Check the difference: 
-
-```bash
-$ head -n 1 BR_cob_57ind_mafft.fasta.reduced
-$ grep ">" BR_cob_57ind_mafft.fasta | wc -l 
-```
-
-_**Q: How many sequences were in the fasta file and how many are there in the reduced phylip file?**_
-
-#### Convert phylip to fasta (we will need it for mptp):
-
-``` $ phylip_to_fasta.py BR_cob_57ind_mafft.fasta.reduced ```
-
 [phylip_to_fasta.py](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/misc/phylip_to_fasta.py)
-
-The output file will be named [BR_cob_57ind_mafft.fasta.reduced.fasta](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/BR_cob_57ind_mafft.fasta.reduced.fasta)
 
 ### Infer phylogenetic tree with RAxML:
 
 ```bash
- $ raxmlHPC-PTHREADS-SSE3 -s BR_cob_57ind_mafft.fasta.reduced -m GTRGAMMA -n Branchiomma -p $RANDOM -T 2 -o BR_076,BR_018 
+ $ raxmlHPC-PTHREADS-SSE3 -s BR_cob_57ind_mafft.fasta -m GTRGAMMA -n Branchiomma -p $RANDOM -T 2 -o BR_076,BR_018,BR_019,BR_020
 ```
 
 _By using the -o argument we retrieve a rooted phylogeny, we can also root it with mptp later_
@@ -74,14 +48,13 @@ _By using the -o argument we retrieve a rooted phylogeny, we can also root it wi
 Check the mptp options:
 
 ```bash
-$ cd multi
 $ mptp --help
 ```
 
 #### Detect minimum branch length:
 
 ```bash
- $ mptp --tree_file RAxML_bestTree.Branchiomma --minbr_auto BR_cob_57ind.reduced.fasta -output_file minbr 
+ $ mptp --tree_file RAxML_bestTree.Branchiomma --minbr_auto BR_cob_57ind_mafft.fasta -output_file minbr 
 ```
 
 #### Delimitation with the multi-rate algorithm
@@ -89,7 +62,8 @@ $ mptp --help
 _If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for rooting the phylogeny prior to the delimitation_
 
 ```bash
- $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018 --outgroup_crop --minbr 0.0022718068 
+ $ cd multi
+ $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018,BR_019,BR_020 --outgroup_crop --minbr 0.0022482345
 ```
 
 [RAxML_bestTree.Branchiomma](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/raxml/RAxML_bestTree.Branchiomma)
@@ -114,7 +88,7 @@ $ nano Branchiomma_mptp_multi.txt
 Perform MCMC sampling for the multi and the single rate PTP:
 
 ```bash
-$ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022718068 --mcmc 10000000 --mcmc_log --mcmc_sample 50000 --multi --mcmc_runs 2 --output_file mcmc_multi --outgroup BR_076,BR_018 --outgroup_crop 
+$ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022482345 --mcmc 10000000 --mcmc_log --mcmc_sample 50000 --multi --mcmc_runs 2 --output_file mcmc_multi --outgroup BR_076,BR_018 --outgroup_crop 
 ```
 **Output files**
 
