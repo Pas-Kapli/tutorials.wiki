@@ -89,8 +89,8 @@ $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr 0.0022448990 --mc
 ```
 **Output files**
 
-tree file with support values in [svg format (mcmc_multi.1536946547.combined.svg)](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.combined.svg) and in [newick format (mcmc_multi.1536946547.combined.tree)](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.combined.tree)
+tree file with support values in [svg format (mcmc_multi.1536946547.combined.svg)](https://cdn.rawgit.com/Pas-Kapli/assets/c893afb5/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.combined.svg) and in [newick format (mcmc_multi.1536946547.combined.tree)](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.combined.tree)
 
-[Plot of the likelihood per mcmc step for the multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.logl.svg)
+[Plot of the likelihood per mcmc step for the multi rate algorithm](https://cdn.rawgit.com/Pas-Kapli/assets/c893afb5/tutorials/Norway2016/data/Branchiomma/ptp/multi/mcmc_multi.1536946547.logl.svg)
 
 _**Q: Did the two runs converge to the same score/solution?**_
