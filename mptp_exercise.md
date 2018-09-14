@@ -75,7 +75,7 @@ $ firefox Branchiomma_mptp_multi.svg
 $ nano Branchiomma_mptp_multi.txt 
 ```
 
-[Branchiomma_mptp_multi.svg](https://cdn.rawgit.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/Branchiomma_mptp_multi.svg)
+[Branchiomma_mptp_multi.svg](https://cdn.rawgit.com/Pas-Kapli/assets/c893afb5/tutorials/Norway2016/data/Branchiomma/ptp/multi/Branchiomma_mptp_multi.svg)
 [Branchiomma_mptp_multi.txt](https://raw.githubusercontent.com/Pas-Kapli/assets/master/tutorials/Norway2016/data/Branchiomma/ptp/multi/Branchiomma_mptp_multi.txt)
 
 **Repeat the exercise with the single-rate algorithm using the `--single` instead of the `--multi` option**
