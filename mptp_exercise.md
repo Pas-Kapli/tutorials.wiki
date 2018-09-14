@@ -48,13 +48,14 @@ _By using the -o argument we retrieve a rooted phylogeny, we can also root it wi
 Check the mptp options:
 
 ```bash
+$ cd mptp 
 $ mptp --help
 ```
 
 #### Detect minimum branch length:
 
 ```bash
- $ mptp --tree_file RAxML_bestTree.Branchiomma --minbr_auto BR_cob_57ind_mafft.fasta -output_file minbr 
+ $ mptp --tree_file ../raxml/RAxML_bestTree.Branchiomma --minbr_auto ../BR_cob_57ind_mafft.fasta -output_file minbr 
 ```
 
 #### Delimitation with the multi-rate algorithm
@@ -62,7 +63,6 @@ $ mptp --help
 _If the phylogeny is unrooted use the `--outgroup taxon_name1,taxon_name2` for rooting the phylogeny prior to the delimitation_
 
 ```bash
- $ cd multi
  $ mptp --ml --multi --tree_file ../raxml/RAxML_bestTree.Branchiomma --output_file Branchiomma_mptp_multi --outgroup BR_076,BR_018,BR_019,BR_020 --outgroup_crop --minbr 0.0022482345
 ```
 
