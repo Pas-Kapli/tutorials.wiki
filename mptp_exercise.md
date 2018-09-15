@@ -3,6 +3,14 @@
 PTP takes as input a phylogenetic tree and tries to determine the transition point  from  a  between-  to  a  within-species  process. The single rate PTP  assumes that the branch lengths of the phylogenetic tree can be split in two clusters, fitting two distinct exponential distributions; one corresponding to the speciation and one to the coalescent  process. The newly introduced multi rate PTP (mPTP) assumes that the branch lengths of each putative species may form different clusters and therefore it assumes each may fit a distinct exponential distribution.
 
 
+
+## Software:
+
+(m)PTP is available as standalone [software](https://github.com/Pas-Kapli/mptp) implemented in C and as a website [new version](https://mptp.h-its.org/) and [older version](https://species.h-its.org/)
+
+Input: Aligned fasta file or distance matrix
+
+
 ## Commands for installing mptp
 
 ```bash
