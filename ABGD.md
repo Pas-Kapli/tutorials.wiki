@@ -57,7 +57,7 @@ Graphic rank distance svg file : ./BR_cob_57ind_no_out_mafft.rank.svg
 ### ABGD delimitation with a range of distance thresholds
 
 ```bash
-$ abgd -p 0.001 -P 0.3 BR_cob_57ind_no_out_mafft.fasta
+$ abgd -p 0.001 -P 0.03 BR_cob_57ind_no_out_mafft.fasta
 ```
 output files:
 
