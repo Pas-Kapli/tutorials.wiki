@@ -10,4 +10,6 @@
 
 #### [GMYC](https://github.com/Pas-Kapli/tutorials/wiki/gmyc_exercise)
 
-#### [PTP](https://github.com/Pas-Kapli/tutorials/wiki/mptp_exercise)
+#### [(m)PTP](https://github.com/Pas-Kapli/tutorials/wiki/mptp_exercise)
+
+#### [tr2](https://github.com/tfujisawa/tr2_tutorial)
