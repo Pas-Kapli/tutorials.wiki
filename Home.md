@@ -11,4 +11,6 @@
 
 ## [(multi-rate) Poisson Tree Processes](https://github.com/Pas-Kapli/tutorials/wiki/mptp_exercise)
 
+## [Multilocus species delimitation tutorial with tr2](https://github.com/tfujisawa/tr2_tutorial)
+
 
