@@ -1,6 +1,6 @@
 ## Introduction
 
-Many of the species delimitation tools and auxiliary tools (alignment, phylogenetic inference) are available in easy to use web-services. However, the standalone versions of the software used in a Unix environment allow us: 
+Many of the species delimitation tools and auxiliary tools (alignment, phylogenetic inference) are available in easy to use web-services. However, the standalone versions of the software used in a Unix environment further allow to: 
 
 1. Exploit the full spectrum of software options
 2. Handle large files 
