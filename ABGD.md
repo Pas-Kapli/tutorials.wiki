@@ -21,7 +21,7 @@ Input: Aligned fasta file or distance matrix
 ## Install:
 
 ```bash
-$ wget http://wwwabi.snv.jussieu.fr/public/abgd/last.tgz
+$ wget https://bioinfo.mnhn.fr/abi/public/abgd/last.tgz
 
 $ tar -xvzf last.tgz
 
