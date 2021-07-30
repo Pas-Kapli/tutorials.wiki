@@ -53,6 +53,7 @@ Graphic distance histogram svg file : ./BR_cob_57ind_no_out_mafft.disthist.svg
 Graphic rank distance svg file : ./BR_cob_57ind_no_out_mafft.rank.svg
 ---------------------------------
 ```
+Adding the ```-a``` option returns a newick file (suffix *.tree) that can be used to visualise the results on a tree using a tree illustrator (e.g., Seaview or Figtree).
 
 ### ABGD delimitation with a range of distance thresholds
 
